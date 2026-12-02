@@ -78,13 +78,30 @@
   h1 em { font-style: normal; color: var(--accent); background: var(--gold-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .lead { font-size: 19px; color: var(--muted); margin: 0 0 30px; max-width: 34em; }
   .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .hero-card {
-    background: var(--dark); color: var(--dark-ink); border-radius: 22px; padding: 30px; border: 1px solid var(--line);
-    position: relative; overflow: hidden;
+  .hero-stories {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 18px;
+    box-shadow: 0 10px 30px rgba(60,45,20,.08); min-width: 0;
   }
-  .hero-card svg { display: block; width: 100%; height: auto; }
-  .hero-card .tag { margin-top: 18px; font-weight: 700; font-size: 18px; }
-  .hero-card .sub { color: var(--dark-muted); font-size: 15px; }
+  .hs-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .hs-head img { width: 40px; height: 40px; border-radius: 50%; }
+  .hs-head b { display: block; font-size: 16px; line-height: 1.2; }
+  .hs-head span { font-size: 14px; color: var(--muted); }
+  .hero-stories .stories-row { padding-bottom: 12px; }
+  .hs-preview {
+    position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; max-height: 460px;
+    border: 0; padding: 0; border-radius: 16px; overflow: hidden; cursor: pointer; background: var(--dark);
+  }
+  .hs-preview img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+  .hs-preview:hover img { transform: scale(1.03); }
+  .hs-preview .hs-cap {
+    position: absolute; inset-inline: 0; bottom: 0; padding: 40px 16px 14px; text-align: right;
+    color: #fff; font: inherit; font-weight: 700; font-size: 17px;
+    background: linear-gradient(transparent, rgba(0,0,0,.6));
+  }
+  .hs-play {
+    position: absolute; top: 12px; inset-inline-start: 12px; background: var(--gold); color: var(--accent-ink);
+    font: inherit; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px;
+  }
   @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero { padding: 44px 0; } }
 
   /* Stats */
@@ -145,7 +162,6 @@
   .wa-float svg { width: 32px; height: 32px; }
 
   /* Stories */
-  #stories { padding: 64px 0 0; }
   .stories-row {
     display: flex; gap: 18px; overflow-x: auto; padding: 6px 2px 14px;
     scroll-snap-type: x mandatory; scrollbar-width: thin;
@@ -250,53 +266,17 @@
           <a href="#services" class="btn ghost">מה אנחנו עושים</a>
         </div>
       </div>
-      <div class="hero-card" aria-hidden="true">
-        <svg viewBox="0 0 320 220" fill="none">
-          <defs>
-            <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="20" y1="40" x2="300" y2="210">
-              <stop offset="0" stop-color="#f3d98f"/><stop offset=".45" stop-color="#d4ad5a"/>
-              <stop offset=".8" stop-color="#a67c2e"/><stop offset="1" stop-color="#e2c178"/>
-            </linearGradient>
-          </defs>
-          <!-- ground -->
-          <line x1="6" y1="200" x2="314" y2="200" stroke="#3a434c" stroke-width="2"/>
-
-          <!-- Building A: finished house, walls sit right under the logo-style roof -->
-          <path d="M28 200 V124 L88 76.0 L148 124 V200 Z" fill="#2a323a"/>
-          <g fill="url(#gold)">
-            <rect x="80" y="90.0" width="7" height="7"/><rect x="80" y="99.0" width="7" height="7"/><rect x="89" y="90.0" width="7" height="7"/><rect x="89" y="99.0" width="7" height="7"/>
-            <rect x="46" y="142" width="13" height="13"/><rect x="46" y="158" width="13" height="13"/><rect x="62" y="142" width="13" height="13"/><rect x="62" y="158" width="13" height="13"/>
-          </g>
-          <rect x="104" y="154" width="26" height="46" fill="#161b20"/>
-          <circle cx="125" cy="178" r="1.6" fill="url(#gold)"/>
-
-          <!-- Building B: light-frame extension (steel studs), same roof language -->
-          <path d="M164 200 V132 L228 80.8 L292 132 V200 Z" fill="#161b20"/>
-          <g stroke="url(#gold)" stroke-width="2.4">
-            <path d="M164 200 V132 H292 V200"/>
-            <line x1="196" y1="132" x2="196" y2="200"/><line x1="228" y1="132" x2="228" y2="200"/><line x1="260" y1="132" x2="260" y2="200"/>
-            <line x1="228" y1="80.8" x2="228" y2="132"/><line x1="196" y1="106.4" x2="196" y2="132"/><line x1="260" y1="106.4" x2="260" y2="132"/>
-            <line x1="164" y1="166" x2="292" y2="166" stroke-dasharray="4 4"/>
-          </g>
-
-          <!-- logo-style roofs -->
-          <g stroke-linejoin="miter" stroke-linecap="butt">
-            <path d="M12 125.8 L88 65.0 L164 125.8" stroke="#0b0d10" stroke-width="12"/>
-            <path d="M8 121.5 L88 57.5 L168 121.5" stroke="#56616c" stroke-width="1.2"/>
-            <path d="M28 124 L88 76.0 L148 124" stroke="url(#gold)" stroke-width="3"/>
-            <path d="M148 133.8 L228 69.8 L308 133.8" stroke="#0b0d10" stroke-width="12"/>
-            <path d="M144 129.5 L228 62.3 L312 129.5" stroke="#56616c" stroke-width="1.2"/>
-            <path d="M164 132 L228 80.8 L292 132" stroke="url(#gold)" stroke-width="3"/>
-          </g>
-          <!-- dimension -->
-          <g stroke="#8a8373" stroke-width="1">
-            <line x1="164" y1="212" x2="292" y2="212"/>
-            <line x1="164" y1="207" x2="164" y2="217"/>
-            <line x1="292" y1="207" x2="292" y2="217"/>
-          </g>
-        </svg>
-        <div class="tag">תוספת בנייה בשלד קל</div>
-        <div class="sub">פחות זמן עבודה, פחות לכלוך, יותר מרחב.</div>
+      <div class="hero-stories">
+        <div class="hs-head">
+          <img src="assets/logo.png" alt="">
+          <div><b>מהשטח</b><span>עבודות שנאור ביצע – לחצו לצפייה</span></div>
+        </div>
+        <div class="stories-row" id="storiesRow"></div>
+        <button class="hs-preview" id="storyPreview" type="button" aria-label="צפייה בעבודות">
+          <img id="previewImg" alt="">
+          <span class="hs-play">צפייה ▶</span>
+          <span class="hs-cap" id="previewCap"></span>
+        </button>
       </div>
     </div>
   </div>
@@ -309,16 +289,6 @@
       <div class="stat"><b>אחריות</b><span>על כל עבודה</span></div>
     </div>
   </div>
-
-  <section id="stories">
-    <div class="wrap">
-      <div class="section-head" style="margin-bottom:20px">
-        <h2>מהשטח</h2>
-        <p>תמונות מעבודות שנאור ביצע. לחצו על עיגול כדי לצפות.</p>
-      </div>
-      <div class="stories-row" id="storiesRow"></div>
-    </div>
-  </section>
 
   <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="צפייה בתמונות מהשטח">
     <div class="viewer-frame">
@@ -505,6 +475,12 @@
       const bar = document.createElement("div"); bar.className = "bar"; bar.innerHTML = "<i></i>";
       bars.appendChild(bar);
     });
+
+    if (files.length) {
+      document.getElementById("previewImg").src = srcOf(files[0]);
+      document.getElementById("previewCap").textContent = captionOf(files[0]);
+      document.getElementById("storyPreview").addEventListener("click", () => open(0));
+    }
 
     function show(i) {
       idx = i;
