@@ -126,6 +126,22 @@
   @media (max-width: 860px) { .steps { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
 
+  /* Floating WhatsApp button */
+  .wa-float {
+    position: fixed; left: 18px; bottom: 18px; z-index: 50;
+    width: 58px; height: 58px; border-radius: 50%; background: #25d366;
+    display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+    transition: transform .15s ease;
+  }
+  .wa-float:hover { transform: scale(1.07); }
+  .wa-float::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366;
+    animation: wa-pulse 2.4s ease-out infinite;
+  }
+  @keyframes wa-pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(1.55); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .wa-float::after { animation: none; } }
+  .wa-float svg { width: 32px; height: 32px; }
+
   /* Stories */
   #stories { padding: 64px 0 0; }
   .stories-row {
@@ -422,6 +438,10 @@
   </section>
 </main>
 
+<a class="wa-float" id="waFloat" href="https://wa.me/972500000000" target="_blank" rel="noopener" aria-label="שלחו הודעה בוואטסאפ">
+  <svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6 0-5.8 4.7-10.5 10.5-10.5s10.5 4.7 10.5 10.5S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
 <footer>
   <div class="wrap">
     <span class="foot-brand"><img src="assets/logo.png" alt="" width="36" height="36"> © <span id="y"></span> N.L Project – נאור לוי פרויקטים · קבלן בנייה ושיפוצים</span>
@@ -432,6 +452,8 @@
 <script>
   // Business WhatsApp number (international format, no + or leading 0)
   const WHATSAPP = "972500000000";
+  document.getElementById("waFloat").href =
+    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("שלום נאור, הגעתי מהאתר ואשמח לייעוץ טלפוני")}`;
   document.getElementById("y").textContent = new Date().getFullYear();
   document.getElementById("lead").addEventListener("submit", (e) => {
     e.preventDefault();
