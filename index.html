@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>N.L Project | קבלן שיפוצים ובנייה קלה</title>
 <meta name="description" content="N.L Project – קבלן שיפוצים המתמחה בבנייה קלה: קירות ותקרות גבס, תוספות בנייה, יחידות דיור, פרגולות ושיפוצים כלליים.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -15,8 +16,8 @@
     --ink: #1c1f23;
     --muted: #5b626b;
     --line: #e3dfd7;
-    --accent: #e0791a;
-    --accent-ink: #ffffff;
+    --accent: #b0812a;
+    --accent-ink: #15191d;
     --dark: #1f2a33;
     --dark-ink: #f2efe9;
     --radius: 14px;
@@ -28,7 +29,7 @@
       --ink: #ece9e3;
       --muted: #a3aab2;
       --line: #2c343b;
-      --accent: #f08a2c;
+      --accent: #d6aa52;
       --dark: #0e1215;
     }
   }
@@ -38,7 +39,7 @@
     --ink: #ece9e3;
     --muted: #a3aab2;
     --line: #2c343b;
-    --accent: #f08a2c;
+    --accent: #d6aa52;
     --dark: #0e1215;
   }
 
@@ -62,13 +63,10 @@
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
   .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: .5px; }
-  .logo-mark {
-    width: 38px; height: 38px; border-radius: 9px;
-    background: var(--accent); color: var(--accent-ink);
-    display: grid; place-items: center; font-size: 15px; font-weight: 800;
-  }
+  .logo img { width: 50px; height: 50px; display: block; }
+  .logo small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; line-height: 1.2; }
   .logo span { direction: ltr; }
   nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
   nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
@@ -160,14 +158,15 @@
   @media (max-width: 760px) { .contact-grid, .row2 { grid-template-columns: 1fr; } }
 
   footer { background: var(--dark); color: #8c959d; border-top: 1px solid rgba(255,255,255,.08); padding: 22px 0; font-size: 14px; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .foot-brand { display: inline-flex; align-items: center; gap: 10px; }
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a href="#top" class="logo"><div class="logo-mark">NL</div><span>N.L Project</span></a>
+    <a href="#top" class="logo"><img src="assets/logo.png" alt="לוגו N.L – נאור לוי פרויקטים"><div><span>N.L Project</span><small>נאור לוי פרויקטים</small></div></a>
     <nav>
       <ul>
         <li><a href="#light">בנייה קלה</a></li>
@@ -202,7 +201,7 @@
           <rect x="55" y="135" width="28" height="28" fill="#f0c27a" opacity=".85"/>
           <rect x="105" y="150" width="30" height="50" fill="#1f2a33"/>
           <!-- light-frame extension -->
-          <g stroke="#e0791a" stroke-width="2.5">
+          <g stroke="#d6aa52" stroke-width="2.5">
             <rect x="160" y="120" width="120" height="80"/>
             <line x1="190" y1="120" x2="190" y2="200"/>
             <line x1="220" y1="120" x2="220" y2="200"/>
@@ -347,7 +346,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="y"></span> N.L Project · קבלן שיפוצים ובנייה קלה</span>
+    <span class="foot-brand"><img src="assets/logo.png" alt="" width="36" height="36"> © <span id="y"></span> N.L Project – נאור לוי פרויקטים · קבלן שיפוצים ובנייה קלה</span>
     <span>כל הזכויות שמורות</span>
   </div>
 </footer>
