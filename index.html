@@ -147,8 +147,8 @@
 
   /* Floating WhatsApp button */
   .wa-float {
-    position: fixed; left: 18px; bottom: 18px; z-index: 50;
-    width: 58px; height: 58px; border-radius: 50%; background: #25d366;
+    position: fixed; left: 14px; bottom: 14px; z-index: 50;
+    width: 46px; height: 46px; border-radius: 50%; background: #25d366;
     display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.35);
     transition: transform .15s ease;
   }
@@ -157,9 +157,9 @@
     content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366;
     animation: wa-pulse 2.4s ease-out infinite;
   }
-  @keyframes wa-pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(1.55); opacity: 0; } }
+  @keyframes wa-pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(1.4); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .wa-float::after { animation: none; } }
-  .wa-float svg { width: 32px; height: 32px; }
+  .wa-float svg { width: 26px; height: 26px; }
 
   /* Stories */
   .stories-row {
