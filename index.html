@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>N.L Project | קבלן בנייה ושיפוצים</title>
-<meta name="description" content="N.L Project – קבלן בנייה ושיפוצים המתמחה בבנייה קלה: קירות ותקרות גבס, תוספות בנייה, יחידות דיור, פרגולות ושיפוצים כלליים.">
+<meta name="description" content="N.L Project – קבלן בנייה ושיפוצים המתמחה בבנייה קלה: קירות ותקרות גבס, תוספות בנייה, יחידות דיור, חדרי רחצה ושיפוצים כלליים.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,15 +107,16 @@
   .check { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: var(--accent-ink); display: grid; place-items: center; font-size: 13px; margin-top: 3px; }
   @media (max-width: 860px) { .feature { grid-template-columns: 1fr; padding: 26px; gap: 24px; } }
 
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+  .cards .card { flex: 0 1 calc((100% - 36px) / 3); }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
   .card .ico { width: 46px; height: 46px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); display: grid; place-items: center; margin-bottom: 14px; }
   .card { transition: border-color .2s ease; }
   .card:hover { border-color: var(--accent); }
   .card h3 { margin: 0 0 6px; font-size: 20px; }
   .card p { margin: 0; color: var(--muted); font-size: 16px; }
-  @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 580px) { .cards { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .cards .card { flex-basis: calc((100% - 18px) / 2); } }
+  @media (max-width: 580px) { .cards .card { flex-basis: 100%; } }
 
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
   .step { border-top: 3px solid var(--accent); padding-top: 18px; }
@@ -225,7 +226,7 @@
       <div>
         <div class="eyebrow">קבלן בנייה ושיפוצים · מומחים בבנייה קלה</div>
         <h1>בונים ומשפצים –<br><em>מהר, נקי ומדויק.</em></h1>
-        <p class="lead">נאור לוי – קבלן בנייה ושיפוצים, מומחה לבנייה קלה ולחדרי רחצה. תוספות בנייה, יחידות דיור, גבס, פרגולות ושיפוצים כלליים – עבודה אישית ומקצועית, מהתכנון ועד המסירה.</p>
+        <p class="lead">נאור לוי – קבלן בנייה ושיפוצים, מומחה לבנייה קלה ולחדרי רחצה. תוספות בנייה, יחידות דיור, גבס ושיפוצים כלליים – עבודה אישית ומקצועית, מהתכנון ועד המסירה.</p>
         <div class="cta-row">
           <a href="#contact" class="btn">לתיאום ייעוץ טלפוני</a>
           <a href="#services" class="btn ghost">מה אנחנו עושים</a>
@@ -358,11 +359,6 @@
           <p>מחיצות, הנמכות, תקרות אקוסטיות, קרניזים ותאורה שקועה.</p>
         </div>
         <div class="card">
-          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h20M4 8v12M20 8v12M8 8v4M12 8v4M16 8v4"/></svg></div>
-          <h3>פרגולות וחיפויים</h3>
-          <p>פרגולות, סגירות מרפסת וחיפויי קירות חוץ ופנים.</p>
-        </div>
-        <div class="card">
           <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div>
           <h3>שיפוצים כלליים</h3>
           <p>שיפוץ דירות ובתים: ריצוף, צבע, חשמל, אינסטלציה וגמרים.</p>
@@ -414,7 +410,6 @@
             <option>תוספת בנייה</option>
             <option>יחידת דיור</option>
             <option>קירות / תקרות גבס</option>
-            <option>פרגולה / חיפוי</option>
             <option>שיפוץ כללי</option>
             <option>מטבח / חדר רחצה</option>
             <option>אחר</option>
